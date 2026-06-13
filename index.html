@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Meme Generator</h1>
+            <p>Create hilarious memes in seconds!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Controls -->
+            <div class="panel controls-panel">
+                <h2>Settings</h2>
+                
+                <div class="control-group">
+                    <label for="imageUpload">Upload Image:</label>
+                    <input type="file" id="imageUpload" accept="image/*" />
+                    <div class="preset-images">
+                        <p>Or use a preset:</p>
+                        <button class="preset-btn" data-url="https://via.placeholder.com/800x600/4a90e2/ffffff?text=Drake+Meme">Drake</button>
+                        <button class="preset-btn" data-url="https://via.placeholder.com/800x600/e94b3c/ffffff?text=Distracted+Boyfriend">Distracted</button>
+                        <button class="preset-btn" data-url="https://via.placeholder.com/800x600/f5a623/ffffff?text=Success">Success Kid</button>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="control-group">
+                    <label for="topText">Top Text:</label>
+                    <textarea id="topText" placeholder="Enter text..." maxlength="100"></textarea>
+                </div>
+
+                <div class="control-group">
+                    <label for="bottomText">Bottom Text:</label>
+                    <textarea id="bottomText" placeholder="Enter text..." maxlength="100"></textarea>
+                </div>
+
+                <hr>
+
+                <div class="control-group">
+                    <label for="fontSize">Font Size:</label>
+                    <div class="slider-container">
+                        <input type="range" id="fontSize" min="20" max="100" value="50">
+                        <span id="fontSizeValue">50px</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="fontColor">Text Color:</label>
+                    <input type="color" id="fontColor" value="#ffffff">
+                </div>
+
+                <div class="control-group">
+                    <label for="fontFamily">Font:</label>
+                    <select id="fontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Impact" selected>Impact</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="strokeWidth">Outline Width:</label>
+                    <div class="slider-container">
+                        <input type="range" id="strokeWidth" min="0" max="10" value="3">
+                        <span id="strokeWidthValue">3px</span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="boldText"> Bold Text
+                    </label>
+                </div>
+
+                <div class="button-group">
+                    <button id="downloadBtn" class="btn btn-primary">⬇️ Download Meme</button>
+                    <button id="resetBtn" class="btn btn-secondary">↻ Reset</button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Preview -->
+            <div class="panel preview-panel">
+                <h2>Preview</h2>
+                <canvas id="memeCanvas" width="600" height="600"></canvas>
+                <p class="canvas-hint">Drag text to reposition (coming soon)</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
